@@ -1,36 +1,38 @@
 import {useEffect, useState} from "react";
 import axios from "axios";
-
-type ToDo = {
-    id: string;
-    description: string;
-    status: string
-}
+import type {ToDo} from "../types/ToDoTasks.ts";
+import ToDoForm from "./ToDoForm.tsx";
 
 export default function ToDoPage() {
 
-    const [todo, setToDo] = useState<ToDo[]>([{
-        id: "",
-        description: "",
-        status: ""
-    }])
+    const [todos, setToDos] = useState<ToDo[]>([]);
 
     useEffect(() => {
         axios.get("api/todo")
-            .then((res) => setToDo(res.data))
+            .then((res) => setToDos(res.data))
             .catch((e) => console.log(e))
     }, []);
+
+    function addToDo(newToDo: ToDo) {
+        setToDos([...todos, newToDo])
+    }
+
 
     return (
         <>
             <div>
-                {todo.map((el) => (
-                    <p key={el.id}>
-                        {el.description}
-                        <br/>
-                        {el.status}
-                    </p>
-                ))}
+                <h1>Your ToDos</h1>
+
+                <div>
+                    {todos.map((el) => (
+                        <p key={el.id}>
+                            {el.description}
+                            Status: {el.status}
+                        </p>
+                    ))}
+                </div>
+
+                <ToDoForm todos={todos} onAddToDos={addToDo}/>
             </div>
         </>
     )
