@@ -1,7 +1,7 @@
 import type {ToDo} from "../types/Todos.ts";
 
 type TodoCardProps = {
-    todo: ToDo,
+    todos: ToDo
 }
 
 
@@ -9,8 +9,8 @@ export default function TodoCard(props: TodoCardProps) {
 
     return (
         <>
-            <div key={props.todo.id} className={"todo-card"}>
-                {props.todo.description}
+            <div key={props.todos.id} className={"todo-card"}>
+                {props.todos.description}
             </div>
         </>
     )

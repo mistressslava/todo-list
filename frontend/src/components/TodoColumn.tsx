@@ -4,7 +4,7 @@ import TodoCard from "./TodoCard.tsx";
 
 type TodoColumnProps = {
     todos: ToDo[],
-    status: TodoStatus,
+    status: TodoStatus | undefined,
 }
 
 export default function TodoColumn(props: TodoColumnProps) {
@@ -13,7 +13,7 @@ export default function TodoColumn(props: TodoColumnProps) {
         <div className="columns">
             <h3>{props.status}</h3>
             <div className="inner">
-                {props.todos.map((todo) => <TodoCard todo={todo}/>)}
+                {props.todos.map((todo) => <TodoCard todos={todo}/>)}
             </div>
         </div>
     )

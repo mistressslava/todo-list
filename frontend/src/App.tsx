@@ -2,6 +2,9 @@ import './App.css'
 import ToDoPage from "./components/ToDoPage.tsx";
 import {Route, Routes} from "react-router-dom";
 import NavBar from "./components/NavBar.tsx";
+import TodoOpen from "./components/TodoOpen.tsx";
+import TodoInProgress from "./components/TodoInProgress.tsx";
+import TodoDone from "./components/TodoDone.tsx";
 
 function App() {
 
@@ -10,9 +13,9 @@ function App() {
             <NavBar/>
             <Routes>
                 <Route path={"/"} element={<ToDoPage/>}/>
-                <Route path="/open"/>
-                <Route path="/in_progress"/>
-                <Route path="/done"/>
+                <Route path="/open" element={<TodoOpen/>}/>
+                <Route path="/in_progress" element={<TodoInProgress/>}/>
+                <Route path="/done" element={<TodoDone/>}/>
             </Routes>
         </>
     )
