@@ -5,7 +5,7 @@ export default function NavBar() {
     const nav = useNavigate();
 
     return (
-        <header>
+        <header className={"header-nav-bar"}>
             <nav className={"navbar"}>
                 <button className="nav-btn" onClick={() => nav("/")}>Main page</button>
                 <button className="nav-btn" onClick={() => nav("/open")}>Open ToDos</button>

@@ -1,6 +1,6 @@
 import {type FormEvent, useState} from "react";
 import axios from "axios";
-import type {ToDo} from "../types/ToDoTasks.ts";
+import type {ToDo} from "../types/Todos.ts";
 
 type ToDoFormProps = {
     todos: ToDo[];
@@ -12,7 +12,7 @@ export default function ToDoForm(props: ToDoFormProps) {
     const [toDoForm, setToDoForm] = useState<ToDo>({
         id: "",
         description: "",
-        status: ""
+        status: "OPEN"
         }
     );
 
@@ -31,14 +31,14 @@ export default function ToDoForm(props: ToDoFormProps) {
                 setToDoForm({
                     id: "",
                     description: "",
-                    status: ""
+                    status: "OPEN"
                 });
             })
             .catch((error) => console.error(error))
     }
 
     return(
-        <>
+        <footer>
             <form onSubmit={handleSubmit}>
                 <input
                     value={newToDo.description}
@@ -46,7 +46,7 @@ export default function ToDoForm(props: ToDoFormProps) {
                     placeholder="Enter your new ToDo..."
                 />
             </form>
-        </>
+        </footer>
     )
 
 }

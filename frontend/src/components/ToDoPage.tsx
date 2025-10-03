@@ -1,11 +1,15 @@
 import {useEffect, useState} from "react";
 import axios from "axios";
-import type {ToDo} from "../types/ToDoTasks.ts";
+import type {ToDo} from "../types/Todos.ts";
 import ToDoForm from "./ToDoForm.tsx";
+import {allPossibleTodos} from "./TodoStatus.ts";
+import TodoColumn from "./TodoColumn.tsx";
 
 export default function ToDoPage() {
 
     const [todos, setToDos] = useState<ToDo[]>([]);
+
+    if (!todos) return "Loading..."
 
     useEffect(() => {
         axios.get("api/todo")
@@ -17,23 +21,21 @@ export default function ToDoPage() {
         setToDos([...todos, newToDo])
     }
 
-
     return (
         <>
-            <div>
-                <h1>Your ToDos</h1>
+            <h1>Your TODOs</h1>
 
-                <div>
-                    {todos.map((el) => (
-                        <p key={el.id}>
-                            {el.description}
-                            Status: {el.status}
-                        </p>
-                    ))}
-                </div>
+            <div className="page">
+                {
+                    allPossibleTodos.map((status) => {
+                        const filtered = todos.filter((todo) => todo.status === status)
+                        return <TodoColumn todos={filtered} status={status}/>
+                    })
+                }
 
-                <ToDoForm todos={todos} onAddToDos={addToDo}/>
             </div>
+
+            <ToDoForm todos={todos} onAddToDos={addToDo}/>
         </>
     )
 }
