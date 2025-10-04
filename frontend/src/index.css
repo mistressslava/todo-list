@@ -9,7 +9,7 @@ body {
 }
 
 h1 {
-    grip-column: 1/ -1;
+    /*grip-column: 1/ -1;*/
 }
 
 h3 {
@@ -40,10 +40,14 @@ h3 {
     border: solid 2px rgb(229, 213, 244);
     background-color: rgb(239, 236, 255);
     border-radius: 8px;
-    height: 50px;
+    height: 60px;
     width: 250px;
     padding: 5px;
     margin: 5px;
+}
+
+.todo-card .card-buttons {
+    justify-self: right;
 }
 
 
@@ -61,4 +65,22 @@ h3 {
 .nav-btn:hover {
     background-color: #94a0f4;
     border: #8893e2;
+}
+
+.form-newTodo {
+    display: grid;
+    margin: 20px;
+    width: 100px;
+}
+.form-newTodo input {
+    background-color: rgba(255, 232, 211, 0.68);
+    border-radius: 8px;
+    border-color: rgba(255, 232, 211, 0.68);
+    padding: 20px;
+    width: 250px;
+}
+
+.form-newTodo button {
+    justify-self: right;
+    border-radius: 8px;
 }

@@ -8,8 +8,10 @@ export function useTodos() {
     const [todos, setTodos] = useState<ToDo[]>([]);
     const [loading, setLoading] = useState(true);
 
+    const url = "api/todo";
+
     useEffect(() => {
-        axios.get("api/todo")
+        axios.get(url)
             .then((res) => setTodos(res.data))
             .finally(() => setLoading(false));
     }, []);

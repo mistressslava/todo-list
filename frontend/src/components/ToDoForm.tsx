@@ -4,20 +4,15 @@ import type {ToDo} from "../types/Todos.ts";
 
 type ToDoFormProps = {
     todos: ToDo[];
-    onAddToDos: (todo: ToDo) => void;
+    onToDoChange: (todo: ToDo) => void; //callback function
 }
 
 export default function ToDoForm(props: ToDoFormProps) {
 
-    const [toDoForm, setToDoForm] = useState<ToDo>({
-        id: "",
-        description: "",
-        status: "OPEN"
-        }
-    );
+    const [toDoForm, setToDoForm] = useState<ToDo>({description: ""} as ToDo);
 
     const newToDo: ToDo = {
-        id: String(props.todos.length + 1),
+        id: String(props.todos.length + 10000),
         description: toDoForm.description,
         status: "OPEN"
     };
@@ -27,24 +22,23 @@ export default function ToDoForm(props: ToDoFormProps) {
 
         axios.post("api/todo", newToDo)
             .then(() => {
-                props.onAddToDos(newToDo);
-                setToDoForm({
-                    id: "",
-                    description: "",
-                    status: "OPEN"
-                });
+                props.onToDoChange(newToDo);
+                setToDoForm({ //reset form
+                    description: ""
+                }as ToDo);
             })
             .catch((error) => console.error(error))
     }
 
     return(
         <footer>
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} className="form-newTodo">
                 <input
                     value={newToDo.description}
                     onChange={ (e) => setToDoForm({ ...newToDo, description: e.target.value})}
                     placeholder="Enter your new ToDo..."
                 />
+                <button>Save</button>
             </form>
         </footer>
     )
